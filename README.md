@@ -420,25 +420,25 @@ warning-max-size-bytes <= critical-max-size-bytes
 ### OK
 
 ```text
-[OK] Job 'backup-client1-fd' latest run: state=T (Job terminated normally), level=F, files=128934, size=84.72 GB, duration=1420s, age=3600s, ok_states=T, warning_states=W | files=128934c;;;; size_bytes=90991857664B;;;; duration_seconds=1420s;;;; age_seconds=3600s;;;;
+[OK] Job 'backup-client1-fd' latest run: state=T (Job terminated normally), level=F, files=128934, size=84.74 GB, duration=23m 40s, age=1h | files=128934c;;;; size_bytes=90991857664B;;;; duration_seconds=1420s;;;; age_seconds=3600s;;;;
 ```
 
 ### WARNING
 
 ```text
-[WARNING] Job 'backup-client1-fd' latest run: state=W (Job terminated normally with warnings), level=F, files=128934, size=84.72 GB, duration=1420s, age=3600s, ok_states=T, warning_states=W | files=128934c;;;; size_bytes=90991857664B;;;; duration_seconds=1420s;;;; age_seconds=3600s;;;;
+[WARNING] Job 'backup-client1-fd' latest run: state=W (Job terminated normally with warnings), level=F, files=128934, size=84.74 GB, duration=23m 40s, age=1h | files=128934c;;;; size_bytes=90991857664B;;;; duration_seconds=1420s;;;; age_seconds=3600s;;;;
 ```
 
 ### CRITICAL
 
 ```text
-[CRITICAL] Job 'backup-client1-fd' latest run: state=E (Job terminated in error), level=F, files=0, size=0.00 B, duration=12s, age=240s, ok_states=T, warning_states=W | files=0c;;;; size_bytes=0B;;;; duration_seconds=12s;;;; age_seconds=240s;;;;
+[CRITICAL] Job 'backup-client1-fd' latest run: state=E (Job terminated in error), level=F, files=0, size=0.00 B, duration=12s, age=4m | files=0c;;;; size_bytes=0B;;;; duration_seconds=12s;;;; age_seconds=240s;;;;
 ```
 
 ### CRITICAL due to threshold
 
 ```text
-[CRITICAL] Job 'backup-client1-fd' latest run: state=T (Job terminated normally), level=F, files=15000, size=1.80 GB, duration=1420s, age=3600s, ok_states=T, warning_states=W, threshold_hits=files<20000 (critical); size<2000000000B (critical) | files=15000c;40000:200000;20000:400000;; size_bytes=1800000000B;5000000000:20000000000;2000000000:50000000000;; duration_seconds=1420s;;;; age_seconds=3600s;;;;
+[CRITICAL] Job 'backup-client1-fd' latest run: state=T (Job terminated normally), level=F, files=15000, size=1.68 GB, duration=23m 40s, age=1h, threshold_hits=files<20000 (critical); size<2000000000B (critical) | files=15000c;40000:200000;20000:400000;; size_bytes=1800000000B;5000000000:20000000000;2000000000:50000000000;; duration_seconds=1420s;;;; age_seconds=3600s;;;;
 ```
 
 ### UNKNOWN

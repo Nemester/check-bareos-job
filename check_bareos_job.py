@@ -20,6 +20,10 @@
 #                      and size ('--warning-[min|max]-size-bytes' / '--critical-[min|max]-size-bytes')
 # 2026-07-28   V1.2    Improved output: removed 'ok_states' and 'warning_states' and converted duration 
 #                      and age to more human friendly format
+# 2026-11-07   V1.3    Added parameter '--warning-max-age-hours'
+# 2026-12-15   V1.4    Fixed invalid perfdata ranges when file/size thresholds are not set or only a
+#                      maximum is set (thanks to Thomas Wagner, PR #1) and corrected the multi-run
+#                      output: size and files belong to the worst run, not the latest
 
 import argparse
 import sys
@@ -29,7 +33,7 @@ import psycopg2
 import psycopg2.extras
 
 
-VERSION = "1.3"
+VERSION = "1.4"
 
 OK = 0
 WARNING = 1
@@ -635,7 +639,7 @@ def evaluate_multi_result(rows, worst_row, args):
         f"Job '{args.job_name}': checked {total} matching run(s), "
         f"OK={ok_count}, WARNING={warning_count}, CRITICAL={critical_count}; "
         f"worst state={worst_row['jobstatus']} ({format_status_text(worst_row['jobstatus'])}), "
-        f"latest matching run size={human_bytes(int(worst_row['jobbytes'] or 0))}, "
+        f"worst matching run size={human_bytes(int(worst_row['jobbytes'] or 0))}, "
         f"files={int(worst_row['jobfiles'] or 0)}"
     )
 
